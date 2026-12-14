@@ -11,4 +11,9 @@ on:
 jobs:
   security:
     uses: smkwlab/.github/.github/workflows/security.yml@v1
+    # Grants exactly what the reusable workflow declares. A caller that
+    # grants less is rejected when the run starts.
+    permissions:
+      contents: read
+      actions: read
     secrets: inherit
